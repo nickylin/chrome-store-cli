@@ -32,7 +32,9 @@
   "files": [
     "dist",
     "templates",
+    "skills",
     "README.md",
+    "README.zh-CN.md",
     "LICENSE"
   ],
   "scripts": {
@@ -45,6 +47,7 @@
     "lint": "tsc --noEmit",
     "selftest": "node scripts/selftest.mjs",
     "skill:install": "bash scripts/install-skill.sh",
+    "prepare": "npm run build",
     "prepublishOnly": "npm run build"
   },
   "engines": {

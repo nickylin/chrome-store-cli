@@ -137,6 +137,7 @@ cws action-init
 | Chrome ship | `upload`, `publish`, `release`, `status` |
 | Other stores | `firefox *`, `edge *`, `multi publish` |
 | Help | `reject-help`, `tutorial`, `list` |
+| Agent skill | `skill install` |
 
 ## Config & env
 

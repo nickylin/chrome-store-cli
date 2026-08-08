@@ -25,13 +25,26 @@
 
 ## Install
 
+Requires **Node.js 18+**. Binaries after install: `cws`, `chrome-store-cli`.
+
 ```bash
-npm install -g chrome-store-cli
-# or
+# Recommended — no global install
 npx chrome-store-cli --help
+npx chrome-store-cli init
+
+# Project / global install
+npm install -D chrome-store-cli
+npm install -g chrome-store-cli
+cws --help
 ```
 
-Requires **Node.js 18+**. Binaries: `cws`, `chrome-store-cli`.
+> Until the package is on npm, use the GitHub install temporarily:
+>
+> ```bash
+> npm install -g github:nickylin/chrome-store-cli
+> # or
+> npx github:nickylin/chrome-store-cli --help
+> ```
 
 ## Quick start
 
@@ -71,7 +84,7 @@ cws multi publish --stores chrome,firefox,edge --dry-run
 | DX | `preflight`, `auth`, `release`, `scan`, `status --watch`, `tutorial` |
 | Materials | `materials check/generate/translate/locales/sync` |
 | Multi-store | `firefox *`, `edge *`, `multi publish`, `adapt` |
-| Help | `reject-help`, `whatsnew`, `review-notes`, `report` |
+| Help | `reject-help`, `whatsnew`, `review-notes`, `report`, `skill install` |
 
 Most commands accept `--env <name>` and `--extension <name>`.
 
@@ -105,15 +118,35 @@ cws pack --env dev --extension main
 cws action-init   # GitHub Action template
 ```
 
-## For AI agents (Cursor Skill)
+## For AI agents (main entry)
+
+This repo ships an [Agent Skill](./skills/chrome-store-cli/SKILL.md) so Cursor /
+Claude / Codex can run the same publish workflow in **any** extension project.
+
+### Install the skill
 
 ```bash
+# A) skills.sh CLI (recommended for discovery + telemetry → skills.sh ranking)
+npx skills add nickylin/chrome-store-cli -g -y
+
+# B) After npm / GitHub install of the CLI
+cws skill install
+
+# C) From a clone of this repo
 npm run skill:install
 ```
 
-Installs to `~/.cursor/skills/chrome-store-cli` (and Agents / Claude symlinks).
-In any extension repo, ask the agent to follow the chrome-store-cli skill when
-publishing.
+Installs to `~/.cursor/skills/chrome-store-cli` (and `~/.agents/skills` when present).
+
+Then in any extension repo say: “按 chrome-store-cli skill 发版” / “use chrome-store-cli skill”.
+
+[![skills.sh](https://skills.sh/b/nickylin/chrome-store-cli)](https://skills.sh/nickylin/chrome-store-cli)
+
+### Why not a separate skill repo?
+
+Keep skill + CLI **in one repo** so versions stay aligned. skills.sh indexes public
+GitHub skills via `npx skills add` telemetry (no separate upload form). See
+[docs/npm-publish.md](./docs/npm-publish.md) for npm release steps.
 
 ## Development
 
@@ -127,6 +160,7 @@ npm run selftest
 ## Docs
 
 - [Credentials](./docs/credentials.md)
+- [npm publish](./docs/npm-publish.md)
 - [Roadmap](./docs/roadmap.md)
 - [Assets](./docs/assets/README.md)
 - [Contributing](./CONTRIBUTING.md)

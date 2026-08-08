@@ -3,12 +3,19 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-SRC="$ROOT/.cursor/skills/chrome-store-cli"
+SRC="$ROOT/skills/chrome-store-cli"
+if [[ ! -f "$SRC/SKILL.md" ]]; then
+  SRC="$ROOT/.cursor/skills/chrome-store-cli"
+fi
 
 if [[ ! -f "$SRC/SKILL.md" ]]; then
-  echo "Missing skill source: $SRC/SKILL.md" >&2
+  echo "Missing skill source: skills/chrome-store-cli/SKILL.md" >&2
   exit 1
 fi
+
+# Keep Cursor in-repo skill in sync when developing
+mkdir -p "$ROOT/.cursor/skills/chrome-store-cli"
+cp -R "$SRC/." "$ROOT/.cursor/skills/chrome-store-cli/"
 
 install_dir() {
   local dest="$1"
@@ -19,10 +26,8 @@ install_dir() {
   echo "Installed → $dest"
 }
 
-# Cursor personal skills (official path)
 install_dir "$HOME/.cursor/skills/chrome-store-cli"
 
-# User agents skills + Claude symlink (matches common local setup)
 if [[ -d "$HOME/.agents/skills" ]]; then
   install_dir "$HOME/.agents/skills/chrome-store-cli"
   mkdir -p "$HOME/.claude/skills"
@@ -32,5 +37,5 @@ fi
 
 echo
 echo "Done. Cross-project skill: chrome-store-cli"
-echo "In any extension repo, ask the agent to use the chrome-store-cli skill"
-echo "or mention Chrome Web Store / cws publishing."
+echo "Also: npx skills add nickylin/chrome-store-cli -g -y"
+echo "Or after npm publish: cws skill install"

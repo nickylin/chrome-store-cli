@@ -25,13 +25,26 @@
 
 ## 安装
 
+需要 **Node.js 18+**。安装后可执行文件：`cws`、`chrome-store-cli`。
+
 ```bash
-npm install -g chrome-store-cli
-# 或
+# 推荐 — 无需全局安装
 npx chrome-store-cli --help
+npx chrome-store-cli init
+
+# 项目 / 全局安装
+npm install -D chrome-store-cli
+npm install -g chrome-store-cli
+cws --help
 ```
 
-需要 **Node.js 18+**。可执行文件：`cws`、`chrome-store-cli`。
+> 在包尚未发布到 npm 前，可临时从 GitHub 安装：
+>
+> ```bash
+> npm install -g github:nickylin/chrome-store-cli
+> # 或
+> npx github:nickylin/chrome-store-cli --help
+> ```
 
 ## 快速开始
 
@@ -71,7 +84,7 @@ cws multi publish --stores chrome,firefox,edge --dry-run
 | 体验 | `preflight`、`auth`、`release`、`scan`、`status --watch`、`tutorial` |
 | 素材 | `materials check/generate/translate/locales/sync` |
 | 多商店 | `firefox *`、`edge *`、`multi publish`、`adapt` |
-| 辅助 | `reject-help`、`whatsnew`、`review-notes`、`report` |
+| 辅助 | `reject-help`、`whatsnew`、`review-notes`、`report`、`skill install` |
 
 多数命令支持 `--env <name>` 与 `--extension <name>`。
 
@@ -104,14 +117,30 @@ cws pack --env dev --extension main
 cws action-init   # 生成 GitHub Action 模板
 ```
 
-## 给 AI Agent（Cursor Skill）
+## 给 AI Agent（主入口）
+
+本仓库内置 [Agent Skill](./skills/chrome-store-cli/SKILL.md)，可在**任意扩展项目**中让 Cursor / Claude / Codex 按同一套发版流程工作。
+
+### 安装 Skill
 
 ```bash
+# A) skills.sh CLI（推荐，有助于 skills.sh 收录与排序）
+npx skills add nickylin/chrome-store-cli -g -y
+
+# B) 安装 CLI 之后
+cws skill install
+
+# C) 克隆本仓库后
 npm run skill:install
 ```
 
-安装到 `~/.cursor/skills/chrome-store-cli`（并链接 Agents / Claude）。
-在任意扩展仓库中，提到 Chrome 商店 / `cws` 发版即可触发该 Skill。
+安装到 `~/.cursor/skills/chrome-store-cli`（若存在则会同步到 `~/.agents/skills`）。
+
+然后在任意扩展仓库说：「按 chrome-store-cli skill 发版」。
+
+[![skills.sh](https://skills.sh/b/nickylin/chrome-store-cli)](https://skills.sh/nickylin/chrome-store-cli)
+
+Skill 与 CLI **同仓维护**即可，不必单独拆库。npm 发布步骤见 [docs/npm-publish.md](./docs/npm-publish.md)。
 
 ## 开发
 
@@ -125,6 +154,7 @@ npm run selftest
 ## 文档
 
 - [凭据说明](./docs/credentials.md)
+- [npm 发布](./docs/npm-publish.md)
 - [路线图](./docs/roadmap.md)
 - [配图资源](./docs/assets/README.md)
 - [贡献指南](./CONTRIBUTING.md)
