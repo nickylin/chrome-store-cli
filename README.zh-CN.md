@@ -8,7 +8,7 @@
 [![node](https://img.shields.io/node/v/chrome-store-cli.svg)](./package.json)
 
 <p align="center">
-  <img src="./docs/assets/hero-zh.svg" alt="chrome-store-cli 头图" width="100%" />
+  <img src="./docs/assets/hero-zh.png" alt="chrome-store-cli 头图" width="100%" />
 </p>
 
 > 非官方命令行工具：面向 **Chrome 网上应用店**、**Firefox Add-ons**、**Microsoft Edge 扩展** 的发布与素材工作流。

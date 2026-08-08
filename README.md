@@ -8,7 +8,7 @@
 [![node](https://img.shields.io/node/v/chrome-store-cli.svg)](./package.json)
 
 <p align="center">
-  <img src="./docs/assets/hero-en.svg" alt="chrome-store-cli hero" width="100%" />
+  <img src="./docs/assets/hero-en.png" alt="chrome-store-cli hero" width="100%" />
 </p>
 
 > Unofficial CLI for **Chrome Web Store**, **Firefox Add-ons**, and **Microsoft Edge Add-ons**.
