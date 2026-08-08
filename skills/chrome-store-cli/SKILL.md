@@ -169,3 +169,9 @@ cws action-init
 - Skipping `materials check` / icon-screenshot size validation
 - Committing live secrets in `cws.config.json`
 - Real Firefox/Edge upload without user confirmation
+
+## Maintainer note (this CLI’s own npm release)
+
+If the task is to **publish chrome-store-cli itself to npm** (not an extension), use
+`.cursor/skills/chrome-store-cli-release/SKILL.md` and `docs/npm-publish.md`.
+Fast path: bump version → tag `vX.Y.Z` → push; CI publishes via `NPM_TOKEN`.
