@@ -1,0 +1,55 @@
+{
+  "extensionId": "",
+  "publisherId": "",
+  "clientId": "",
+  "clientSecret": "",
+  "refreshToken": "",
+  "sourceDir": "./dist",
+  "zipName": "extension.zip",
+  "privacyPolicyPath": "./store/privacy.md",
+  "descriptionPath": "./store/description.md",
+  "permissionsPath": "./store/permissions.md",
+  "changelogPath": "./CHANGELOG.md",
+  "screenshotsDir": "./store/screenshots",
+  "privacyPolicyUrl": "",
+  "buildScript": "",
+  "env": "prod",
+  "environments": {
+    "dev": {
+      "zipName": "extension-dev.zip"
+    },
+    "prod": {
+      "zipName": "extension.zip"
+    }
+  },
+  "defaultLocale": "en",
+  "locales": ["en"],
+  "listing": {
+    "en": {
+      "name": "",
+      "shortDescription": "",
+      "descriptionPath": "./store/listing/en/description.md",
+      "screenshotsDir": "./store/listing/en/screenshots",
+      "promoVideoUrl": ""
+    }
+  },
+  "firefox": {
+    "addonId": "",
+    "apiKey": "",
+    "apiSecret": "",
+    "channel": "listed"
+  },
+  "edge": {
+    "productId": "",
+    "clientId": "",
+    "clientSecret": "",
+    "tenantId": ""
+  },
+  "plugins": [],
+  "ai": {
+    "enabled": false,
+    "provider": "openai",
+    "apiKeyEnv": "OPENAI_API_KEY",
+    "model": "gpt-4o-mini"
+  }
+}

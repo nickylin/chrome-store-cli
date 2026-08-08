@@ -1,0 +1,72 @@
+{
+  "name": "chrome-store-cli",
+  "version": "1.3.0",
+  "description": "Unofficial CLI for Chrome / Firefox / Edge extension store publishing — checklist, prepare, pack, upload, publish",
+  "keywords": [
+    "chrome-extension",
+    "chrome-web-store",
+    "firefox-addons",
+    "edge-addons",
+    "cli",
+    "typescript",
+    "nodejs",
+    "cws",
+    "extension",
+    "publish"
+  ],
+  "homepage": "https://github.com/nickylin/chrome-store-cli#readme",
+  "bugs": {
+    "url": "https://github.com/nickylin/chrome-store-cli/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nickylin/chrome-store-cli.git"
+  },
+  "license": "MIT",
+  "author": "nickylin",
+  "type": "module",
+  "bin": {
+    "chrome-store-cli": "./dist/bin/cws.js",
+    "cws": "./dist/bin/cws.js"
+  },
+  "files": [
+    "dist",
+    "templates",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "start": "node dist/bin/cws.js",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "tsc --noEmit",
+    "selftest": "node scripts/selftest.mjs",
+    "skill:install": "bash scripts/install-skill.sh",
+    "prepublishOnly": "npm run build"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "archiver": "^7.0.1",
+    "chalk": "^5.4.1",
+    "chrome-webstore-upload": "^6.0.0",
+    "commander": "^13.1.0",
+    "cosmiconfig": "^9.0.0",
+    "fs-extra": "^11.3.0",
+    "ora": "^8.2.0",
+    "prompts": "^2.4.2"
+  },
+  "devDependencies": {
+    "@types/archiver": "^6.0.3",
+    "@types/fs-extra": "^11.0.4",
+    "@types/node": "^22.13.10",
+    "@types/prompts": "^2.4.9",
+    "tsup": "^8.4.0",
+    "typescript": "^5.8.2",
+    "vitest": "^3.0.8"
+  }
+}

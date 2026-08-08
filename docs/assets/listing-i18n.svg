@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" role="img" aria-labelledby="title">
+  <title id="title">Multi-locale store listing layout</title>
+  <rect width="1200" height="420" rx="20" fill="#F8FAFC"/>
+  <text x="40" y="48" fill="#0F172A" font-family="ui-sans-serif, system-ui, sans-serif" font-size="26" font-weight="700">Multi-locale listing (official CWS model)</text>
+  <text x="40" y="78" fill="#64748B" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16">_locales enables dashboard languages · listing materials are per-locale</text>
+
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14">
+    <rect x="40" y="110" width="340" height="260" rx="14" fill="#0B1220"/>
+    <text x="60" y="145" fill="#38BDF8">extension/</text>
+    <text x="80" y="175" fill="#94A3B8">_locales/</text>
+    <text x="100" y="205" fill="#E2E8F0">en/messages.json</text>
+    <text x="100" y="235" fill="#E2E8F0">zh_CN/messages.json</text>
+    <text x="100" y="265" fill="#E2E8F0">ja/messages.json</text>
+    <text x="60" y="310" fill="#64748B">dashboard language dropdown</text>
+  </g>
+
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14">
+    <rect x="420" y="110" width="740" height="260" rx="14" fill="#0B1220"/>
+    <text x="440" y="145" fill="#3DDC97">store/</text>
+    <text x="460" y="175" fill="#94A3B8">screenshots/          # global fallback</text>
+    <text x="460" y="205" fill="#94A3B8">promo/                # global only</text>
+    <text x="460" y="235" fill="#E2E8F0">listing/en/{meta.json,description.md,screenshots/}</text>
+    <text x="460" y="265" fill="#E2E8F0">listing/zh_CN/{...}</text>
+    <text x="460" y="295" fill="#E2E8F0">listing/ja/{...}</text>
+    <text x="440" y="340" fill="#64748B">cws materials sync --scaffold --write</text>
+  </g>
+</svg>

@@ -1,0 +1,13 @@
+src/
+tests/
+docs/
+.github/
+*.ts
+!dist/**/*.d.ts
+tsconfig.json
+tsup.config.ts
+vitest.config.ts
+.env*
+coverage/
+*.log
+.DS_Store

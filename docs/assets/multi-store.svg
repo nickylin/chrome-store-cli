@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-labelledby="title">
+  <title id="title">One pack, three stores</title>
+  <rect width="1200" height="360" rx="20" fill="#0B1220"/>
+  <text x="48" y="52" fill="#F8FAFC" font-family="ui-sans-serif, system-ui, sans-serif" font-size="26" font-weight="700">Multi-store publish</text>
+  <text x="48" y="84" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16">cws multi publish --stores chrome,firefox,edge</text>
+
+  <g transform="translate(80,140)">
+    <rect width="200" height="150" rx="16" fill="#12263A" stroke="#38BDF8" stroke-width="2"/>
+    <text x="100" y="55" text-anchor="middle" fill="#38BDF8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="22" font-weight="700">Chrome</text>
+    <text x="100" y="90" text-anchor="middle" fill="#CBD5E1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="15">Web Store API</text>
+    <text x="100" y="120" text-anchor="middle" fill="#64748B" font-family="ui-monospace, Menlo, monospace" font-size="13">cws upload</text>
+  </g>
+  <g transform="translate(360,140)">
+    <rect width="200" height="150" rx="16" fill="#12263A" stroke="#F97316" stroke-width="2"/>
+    <text x="100" y="55" text-anchor="middle" fill="#F97316" font-family="ui-sans-serif, system-ui, sans-serif" font-size="22" font-weight="700">Firefox</text>
+    <text x="100" y="90" text-anchor="middle" fill="#CBD5E1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="15">AMO JWT</text>
+    <text x="100" y="120" text-anchor="middle" fill="#64748B" font-family="ui-monospace, Menlo, monospace" font-size="13">cws firefox</text>
+  </g>
+  <g transform="translate(640,140)">
+    <rect width="200" height="150" rx="16" fill="#12263A" stroke="#22C55E" stroke-width="2"/>
+    <text x="100" y="55" text-anchor="middle" fill="#22C55E" font-family="ui-sans-serif, system-ui, sans-serif" font-size="22" font-weight="700">Edge</text>
+    <text x="100" y="90" text-anchor="middle" fill="#CBD5E1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="15">Partner Center</text>
+    <text x="100" y="120" text-anchor="middle" fill="#64748B" font-family="ui-monospace, Menlo, monospace" font-size="13">cws edge</text>
+  </g>
+  <g transform="translate(920,140)">
+    <rect width="220" height="150" rx="16" fill="#1A3A2F" stroke="#3DDC97" stroke-width="2"/>
+    <text x="110" y="50" text-anchor="middle" fill="#3DDC97" font-family="ui-sans-serif, system-ui, sans-serif" font-size="20" font-weight="700">One zip</text>
+    <text x="110" y="85" text-anchor="middle" fill="#E2E8F0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="15">pack once</text>
+    <text x="110" y="115" text-anchor="middle" fill="#94A3B8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14">publish many</text>
+  </g>
+</svg>

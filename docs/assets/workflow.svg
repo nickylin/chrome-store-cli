@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="340" viewBox="0 0 1200 340" role="img" aria-labelledby="title">
+  <title id="title">Typical cws workflow</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F1F5F9"/>
+      <stop offset="100%" stop-color="#E2E8F0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="340" rx="20" fill="url(#bg)"/>
+  <text x="40" y="48" fill="#0F172A" font-family="ui-sans-serif, system-ui, sans-serif" font-size="26" font-weight="700">Typical workflow</text>
+  <text x="40" y="78" fill="#64748B" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16">init ? materials ? preflight ? release ? status</text>
+
+  <!-- steps -->
+  <g font-family="ui-sans-serif, system-ui, sans-serif">
+    <g transform="translate(40,120)">
+      <rect width="180" height="140" rx="16" fill="#0B1220"/>
+      <text x="90" y="48" text-anchor="middle" fill="#38BDF8" font-size="18" font-weight="700">1. Setup</text>
+      <text x="90" y="82" text-anchor="middle" fill="#E2E8F0" font-size="15">cws init</text>
+      <text x="90" y="108" text-anchor="middle" fill="#94A3B8" font-size="14">cws auth chrome</text>
+    </g>
+    <path d="M232 190 H268" stroke="#64748B" stroke-width="3" marker-end="url(#m)"/>
+    <g transform="translate(280,120)">
+      <rect width="180" height="140" rx="16" fill="#0B1220"/>
+      <text x="90" y="48" text-anchor="middle" fill="#3DDC97" font-size="18" font-weight="700">2. Materials</text>
+      <text x="90" y="82" text-anchor="middle" fill="#E2E8F0" font-size="15">generate / sync</text>
+      <text x="90" y="108" text-anchor="middle" fill="#94A3B8" font-size="14">check locales</text>
+    </g>
+    <g transform="translate(520,120)">
+      <rect width="180" height="140" rx="16" fill="#0B1220"/>
+      <text x="90" y="48" text-anchor="middle" fill="#FBBF24" font-size="18" font-weight="700">3. Gate</text>
+      <text x="90" y="82" text-anchor="middle" fill="#E2E8F0" font-size="15">cws scan</text>
+      <text x="90" y="108" text-anchor="middle" fill="#94A3B8" font-size="14">cws preflight</text>
+    </g>
+    <g transform="translate(760,120)">
+      <rect width="180" height="140" rx="16" fill="#0B1220"/>
+      <text x="90" y="48" text-anchor="middle" fill="#F472B6" font-size="18" font-weight="700">4. Ship</text>
+      <text x="90" y="82" text-anchor="middle" fill="#E2E8F0" font-size="15">cws release</text>
+      <text x="90" y="108" text-anchor="middle" fill="#94A3B8" font-size="14">--env prod</text>
+    </g>
+    <g transform="translate(1000,120)">
+      <rect width="160" height="140" rx="16" fill="#0B1220"/>
+      <text x="80" y="48" text-anchor="middle" fill="#A78BFA" font-size="18" font-weight="700">5. Watch</text>
+      <text x="80" y="82" text-anchor="middle" fill="#E2E8F0" font-size="15">cws status</text>
+      <text x="80" y="108" text-anchor="middle" fill="#94A3B8" font-size="14">--watch</text>
+    </g>
+  </g>
+</svg>

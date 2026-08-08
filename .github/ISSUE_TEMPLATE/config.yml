@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Credentials help
+    url: https://github.com/nickylin/chrome-store-cli/blob/main/docs/credentials.md
+    about: How to obtain Chrome Web Store API credentials
+  - name: Roadmap
+    url: https://github.com/nickylin/chrome-store-cli/blob/main/docs/roadmap.md
+    about: See planned Phase 2 / Phase 3 work
