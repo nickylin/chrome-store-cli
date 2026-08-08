@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.3.1] — 2026-08-08
+
+### Fixed
+
+- `prepare` no longer runs `tsup` on npm installs (published packages ship `dist/` only), fixing `npx chrome-store-cli` / global bin
+
 ## [1.3.0] — 2026-08-08
 
 ### Added

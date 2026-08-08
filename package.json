@@ -1,6 +1,6 @@
 {
   "name": "chrome-store-cli",
-  "version": "1.3.0",
+  "version": "1.3.1",
   "description": "Unofficial CLI for Chrome / Firefox / Edge extension store publishing — checklist, prepare, pack, upload, publish",
   "keywords": [
     "chrome-extension",
@@ -33,6 +33,7 @@
     "dist",
     "templates",
     "skills",
+    "scripts/prepare.mjs",
     "README.md",
     "README.zh-CN.md",
     "LICENSE"
@@ -47,7 +48,7 @@
     "lint": "tsc --noEmit",
     "selftest": "node scripts/selftest.mjs",
     "skill:install": "bash scripts/install-skill.sh",
-    "prepare": "npm run build",
+    "prepare": "node scripts/prepare.mjs",
     "prepublishOnly": "npm run build"
   },
   "engines": {

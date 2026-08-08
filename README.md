@@ -3,7 +3,7 @@
 [English](./README.md) · [简体中文](./README.zh-CN.md)
 
 [![CI](https://github.com/nickylin/chrome-store-cli/actions/workflows/ci.yml/badge.svg)](https://github.com/nickylin/chrome-store-cli/actions/workflows/ci.yml)
-[![version](https://img.shields.io/badge/version-1.3.0-blue.svg)](./package.json)
+[![npm](https://img.shields.io/npm/v/chrome-store-cli.svg)](https://www.npmjs.com/package/chrome-store-cli)
 [![license](https://img.shields.io/badge/license-MIT-green.svg)](./LICENSE)
 [![node](https://img.shields.io/badge/node-%3E%3D18-brightgreen.svg)](./package.json)
 
@@ -13,7 +13,7 @@
 
 > Unofficial CLI for **Chrome Web Store**, **Firefox Add-ons**, and **Microsoft Edge Add-ons**.
 
-**Short command:** `cws` · **Version:** 1.3.0
+**Short command:** `cws` · **Version:** 1.3.1
 
 > **Disclaimer:** This is an unofficial tool and is not affiliated with, endorsed by, or sponsored by Google, Mozilla, or Microsoft.
 
@@ -37,14 +37,6 @@ npm install -D chrome-store-cli
 npm install -g chrome-store-cli
 cws --help
 ```
-
-> Until the package is on npm, use the GitHub install temporarily:
->
-> ```bash
-> npm install -g github:nickylin/chrome-store-cli
-> # or
-> npx github:nickylin/chrome-store-cli --help
-> ```
 
 ## Quick start
 

@@ -3,7 +3,7 @@
 [English](./README.md) · [简体中文](./README.zh-CN.md)
 
 [![CI](https://github.com/nickylin/chrome-store-cli/actions/workflows/ci.yml/badge.svg)](https://github.com/nickylin/chrome-store-cli/actions/workflows/ci.yml)
-[![version](https://img.shields.io/badge/version-1.3.0-blue.svg)](./package.json)
+[![npm](https://img.shields.io/npm/v/chrome-store-cli.svg)](https://www.npmjs.com/package/chrome-store-cli)
 [![license](https://img.shields.io/badge/license-MIT-green.svg)](./LICENSE)
 [![node](https://img.shields.io/badge/node-%3E%3D18-brightgreen.svg)](./package.json)
 
@@ -13,7 +13,7 @@
 
 > 非官方命令行工具：面向 **Chrome 网上应用店**、**Firefox Add-ons**、**Microsoft Edge 扩展** 的发布与素材工作流。
 
-**短命令：** `cws` · **版本：** 1.3.0
+**短命令：** `cws` · **版本：** 1.3.1
 
 > **声明：** 本项目为非官方工具，与 Google、Mozilla、Microsoft 无隶属、背书或赞助关系。
 
@@ -37,14 +37,6 @@ npm install -D chrome-store-cli
 npm install -g chrome-store-cli
 cws --help
 ```
-
-> 在包尚未发布到 npm 前，可临时从 GitHub 安装：
->
-> ```bash
-> npm install -g github:nickylin/chrome-store-cli
-> # 或
-> npx github:nickylin/chrome-store-cli --help
-> ```
 
 ## 快速开始
 
