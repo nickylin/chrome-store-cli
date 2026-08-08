@@ -1,15 +1,15 @@
 # Docs assets
 
-SVG illustrations used by the English and Chinese READMEs.
+PNG illustrations used by the English and Chinese READMEs.
+(GitHub README often fails to render complex SVGs — prefer PNG.)
 
 | File | Purpose |
 |------|---------|
-| `hero-en.png` | English hero banner (PNG — preferred for GitHub README) |
-| `hero-zh.png` | Chinese hero banner (PNG — preferred for GitHub README) |
-| `hero-en.svg` / `hero-zh.svg` | Vector source variants (optional) |
-| `workflow.svg` | Typical `cws` publish workflow |
-| `multi-store.svg` | Chrome / Firefox / Edge multi-store |
-| `listing-i18n.svg` | Official multi-locale listing layout |
-| `features.svg` | Feature overview cards |
+| `hero-en.png` | English hero banner |
+| `hero-zh.png` | Chinese hero banner |
+| `features.png` | Feature overview cards |
+| `workflow.png` | Typical `cws` publish workflow |
+| `multi-store.png` | Chrome / Firefox / Edge multi-store |
+| `listing-i18n.png` | Official multi-locale listing layout |
 
-These files contain **no credentials, emails, or machine-specific paths**.
+Optional SVG sources may remain alongside for editing; README links use PNG.

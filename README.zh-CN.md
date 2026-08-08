@@ -3,9 +3,9 @@
 [English](./README.md) · [简体中文](./README.zh-CN.md)
 
 [![CI](https://github.com/nickylin/chrome-store-cli/actions/workflows/ci.yml/badge.svg)](https://github.com/nickylin/chrome-store-cli/actions/workflows/ci.yml)
-[![npm](https://img.shields.io/npm/v/chrome-store-cli.svg)](https://www.npmjs.com/package/chrome-store-cli)
-[![license](https://img.shields.io/npm/l/chrome-store-cli.svg)](./LICENSE)
-[![node](https://img.shields.io/node/v/chrome-store-cli.svg)](./package.json)
+[![version](https://img.shields.io/badge/version-1.3.0-blue.svg)](./package.json)
+[![license](https://img.shields.io/badge/license-MIT-green.svg)](./LICENSE)
+[![node](https://img.shields.io/badge/node-%3E%3D18-brightgreen.svg)](./package.json)
 
 <p align="center">
   <img src="./docs/assets/hero-zh.png" alt="chrome-store-cli 头图" width="100%" />
@@ -18,7 +18,7 @@
 > **声明：** 本项目为非官方工具，与 Google、Mozilla、Microsoft 无隶属、背书或赞助关系。
 
 <p align="center">
-  <img src="./docs/assets/features.svg" alt="功能概览" width="100%" />
+  <img src="./docs/assets/features.png" alt="功能概览" width="100%" />
 </p>
 
 ---
@@ -48,7 +48,7 @@ cws status
 ```
 
 <p align="center">
-  <img src="./docs/assets/workflow.svg" alt="典型工作流" width="100%" />
+  <img src="./docs/assets/workflow.png" alt="典型工作流" width="100%" />
 </p>
 
 多商店：
@@ -60,7 +60,7 @@ cws multi publish --stores chrome,firefox,edge --dry-run
 ```
 
 <p align="center">
-  <img src="./docs/assets/multi-store.svg" alt="多商店发布" width="100%" />
+  <img src="./docs/assets/multi-store.png" alt="多商店发布" width="100%" />
 </p>
 
 ## 命令速览
@@ -90,7 +90,7 @@ cws materials check
 ```
 
 <p align="center">
-  <img src="./docs/assets/listing-i18n.svg" alt="多语言 Listing 目录" width="100%" />
+  <img src="./docs/assets/listing-i18n.png" alt="多语言 Listing 目录" width="100%" />
 </p>
 
 ## 配置与安全

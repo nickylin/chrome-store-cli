@@ -3,9 +3,9 @@
 [English](./README.md) · [简体中文](./README.zh-CN.md)
 
 [![CI](https://github.com/nickylin/chrome-store-cli/actions/workflows/ci.yml/badge.svg)](https://github.com/nickylin/chrome-store-cli/actions/workflows/ci.yml)
-[![npm](https://img.shields.io/npm/v/chrome-store-cli.svg)](https://www.npmjs.com/package/chrome-store-cli)
-[![license](https://img.shields.io/npm/l/chrome-store-cli.svg)](./LICENSE)
-[![node](https://img.shields.io/node/v/chrome-store-cli.svg)](./package.json)
+[![version](https://img.shields.io/badge/version-1.3.0-blue.svg)](./package.json)
+[![license](https://img.shields.io/badge/license-MIT-green.svg)](./LICENSE)
+[![node](https://img.shields.io/badge/node-%3E%3D18-brightgreen.svg)](./package.json)
 
 <p align="center">
   <img src="./docs/assets/hero-en.png" alt="chrome-store-cli hero" width="100%" />
@@ -18,7 +18,7 @@
 > **Disclaimer:** This is an unofficial tool and is not affiliated with, endorsed by, or sponsored by Google, Mozilla, or Microsoft.
 
 <p align="center">
-  <img src="./docs/assets/features.svg" alt="Feature overview" width="100%" />
+  <img src="./docs/assets/features.png" alt="Feature overview" width="100%" />
 </p>
 
 ---
@@ -48,7 +48,7 @@ cws status
 ```
 
 <p align="center">
-  <img src="./docs/assets/workflow.svg" alt="Typical workflow" width="100%" />
+  <img src="./docs/assets/workflow.png" alt="Typical workflow" width="100%" />
 </p>
 
 Multi-store:
@@ -60,7 +60,7 @@ cws multi publish --stores chrome,firefox,edge --dry-run
 ```
 
 <p align="center">
-  <img src="./docs/assets/multi-store.svg" alt="Multi-store publish" width="100%" />
+  <img src="./docs/assets/multi-store.png" alt="Multi-store publish" width="100%" />
 </p>
 
 ## Commands (highlights)
@@ -90,7 +90,7 @@ cws materials check
 ```
 
 <p align="center">
-  <img src="./docs/assets/listing-i18n.svg" alt="Multi-locale listing layout" width="100%" />
+  <img src="./docs/assets/listing-i18n.png" alt="Multi-locale listing layout" width="100%" />
 </p>
 
 ## Configuration
