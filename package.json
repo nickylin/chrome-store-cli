@@ -26,8 +26,8 @@
   "author": "nickylin",
   "type": "module",
   "bin": {
-    "chrome-store-cli": "./dist/bin/cws.js",
-    "cws": "./dist/bin/cws.js"
+    "chrome-store-cli": "dist/bin/cws.js",
+    "cws": "dist/bin/cws.js"
   },
   "files": [
     "dist",
