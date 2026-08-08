@@ -2,7 +2,7 @@ import { Command } from 'commander';
 import { registerCommands } from '../commands/index.js';
 import { loadPlugins } from '../core/plugins.js';
 
-export const VERSION = '1.3.0';
+export const VERSION = '1.3.1';
 
 async function main(): Promise<void> {
   const program = new Command();
