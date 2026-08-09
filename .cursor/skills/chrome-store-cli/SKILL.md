@@ -170,6 +170,13 @@ cws action-init
 - Committing live secrets in `cws.config.json`
 - Real Firefox/Edge upload without user confirmation
 
+## Extension icons (subagent)
+
+For generating on-spec toolbar / store icons (16/32/48/128 PNG), delegate to the
+`extension-icon` subagent (`.cursor/agents/extension-icon.md` or user
+`~/.cursor/agents/extension-icon.md`). Then validate with `cws materials check`
+or `cws materials generate --icons --from ./brand.png`.
+
 ## Maintainer note (this CLI’s own npm release)
 
 If the task is to **publish chrome-store-cli itself to npm** (not an extension), use
