@@ -22,3 +22,7 @@ tests/reports/
 *.local.*
 .npmrc
 .claude/
+
+# Test fixture build outputs (root dist/ still ignored)
+!tests/fixtures/**/dist/
+!tests/fixtures/**/dist/**
