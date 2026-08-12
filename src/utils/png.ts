@@ -81,6 +81,92 @@ export function createPlaceholderImage(
   return { width, height, data };
 }
 
+/** PNG IHDR color type: 2 = RGB, 6 = RGBA (alpha). */
+export function readPngColorType(buf: Buffer): number | null {
+  if (
+    buf.length < 26 ||
+    buf[0] !== 0x89 ||
+    buf[1] !== 0x50 ||
+    buf[2] !== 0x4e ||
+    buf[3] !== 0x47
+  ) {
+    return null;
+  }
+  let offset = 8;
+  while (offset + 8 <= buf.length) {
+    const len = buf.readUInt32BE(offset);
+    const type = buf.toString('ascii', offset + 4, offset + 8);
+    const data = buf.subarray(offset + 8, offset + 8 + len);
+    offset += 12 + len;
+    if (type === 'IHDR') {
+      return data[9] ?? null;
+    }
+    if (type === 'IEND') break;
+  }
+  return null;
+}
+
+export const ICON_TRANSPARENCY_MESSAGE =
+  'Extension icons should be transparent PNG (no solid app-tile background). Chrome toolbar and store listing require alpha.';
+
+const ALPHA_TRANSPARENT = 16;
+const ALPHA_OPAQUE = 240;
+const COLOR_SIMILAR_THRESHOLD = 36;
+
+export interface IconTransparencyAnalysis {
+  hasAlphaChannel: boolean;
+  /** At least one corner pixel has low alpha (transparent). */
+  cornersTransparent: boolean;
+  /** Corners + center are opaque and corners share a similar fill color. */
+  likelySolidBackground: boolean;
+}
+
+export function analyzeIconTransparency(buf: Buffer): IconTransparencyAnalysis {
+  const colorType = readPngColorType(buf);
+  const hasAlphaChannel = colorType === 6;
+  const image = decodePng(buf);
+  const { width, height, data } = image;
+
+  const cornerPoints: Array<[number, number]> = [
+    [0, 0],
+    [width - 1, 0],
+    [0, height - 1],
+    [width - 1, height - 1],
+  ];
+  const center: [number, number] = [Math.floor(width / 2), Math.floor(height / 2)];
+
+  const readPixel = (x: number, y: number) => {
+    const o = (y * width + x) * 4;
+    return {
+      r: data[o]!,
+      g: data[o + 1]!,
+      b: data[o + 2]!,
+      a: data[o + 3]!,
+    };
+  };
+
+  const cornerPixels = cornerPoints.map(([x, y]) => readPixel(x, y));
+  const centerPixel = readPixel(center[0], center[1]);
+
+  const cornersTransparent = cornerPixels.some((p) => p.a <= ALPHA_TRANSPARENT);
+  const allCornersOpaque = cornerPixels.every((p) => p.a >= ALPHA_OPAQUE);
+  const centerOpaque = centerPixel.a >= ALPHA_OPAQUE;
+
+  const base = cornerPixels[0]!;
+  const cornersSimilar = cornerPixels.every((p) => {
+    const dr = Math.abs(p.r - base.r);
+    const dg = Math.abs(p.g - base.g);
+    const db = Math.abs(p.b - base.b);
+    return dr + dg + db <= COLOR_SIMILAR_THRESHOLD;
+  });
+
+  const likelySolidBackground =
+    !hasAlphaChannel ||
+    (allCornersOpaque && centerOpaque && cornersSimilar && !cornersTransparent);
+
+  return { hasAlphaChannel, cornersTransparent, likelySolidBackground };
+}
+
 export function encodePng(image: RgbaImage): Buffer {
   const { width, height, data } = image;
   const signature = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]);

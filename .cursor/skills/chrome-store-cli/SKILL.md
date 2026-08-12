@@ -57,7 +57,7 @@ npm install -g chrome-store-cli
 ## Safety rules (must follow)
 
 1. **Never commit secrets** (`clientSecret`, `refreshToken`, AMO/Edge keys). Use `cws auth` → `.env` (gitignored).
-2. **Do not invent store policy compliance.** Run `cws scan`, `cws materials check`, `cws reject-help`.
+2. **Do not invent store policy compliance.** Run `cws scan`, `cws materials check`, `cws reject-help`, `cws policies list`. Official hub: https://developer.chrome.com/docs/webstore/program-policies/policies
 3. **Default to `--dry-run`** for Firefox/Edge/multi until the user confirms real publish.
 4. Confirm publish target: `dev` → `TRUSTED_TESTERS`; `prod` → `DEFAULT_PUBLISH`.
 5. Do not paste raw tokens from logs into chat or commits.
@@ -88,6 +88,7 @@ Pack `_locales/<code>/messages.json` so the dashboard language dropdown appears.
 cws scan
 cws materials check
 cws permissions --diff
+cws dashboard-fill
 cws preflight
 cws report --format html --out ./store/checklist-report.html
 ```
@@ -96,6 +97,7 @@ cws report --format html --out ./store/checklist-report.html
 
 ```bash
 cws whatsnew
+cws dashboard-fill
 cws review-notes
 cws release --env dev --bump patch
 cws status
@@ -131,12 +133,12 @@ cws action-init
 | Goal | Command |
 |------|---------|
 | Config / doctor | `init`, `config`, `doctor`, `auth` |
-| Listing materials | `materials check/generate/translate/locales/sync`, `prepare`, `permissions`, `whatsnew`, `review-notes` |
+| Listing materials | `materials check/generate/translate/locales/sync`, `prepare`, `permissions`, `whatsnew`, `dashboard-fill`, `review-notes` |
 | Quality gates | `scan`, `checklist`, `preflight`, `report`, `materials check` |
 | Package | `pack`, `adapt`, `all pack` |
 | Chrome ship | `upload`, `publish`, `release`, `status` |
 | Other stores | `firefox *`, `edge *`, `multi publish` |
-| Help | `reject-help`, `tutorial`, `list` |
+| Help | `reject-help`, `policies list`, `tutorial`, `list` |
 | Agent skill | `skill install` |
 
 ## Config & env
@@ -160,7 +162,13 @@ cws action-init
 3. `cws materials check` + `cws preflight`.
 4. Credentials via env / `cws auth` only.
 5. Prefer `cws release --env dev` first; ask before prod publish.
-6. Summarize next steps; on failure use `cws status` / `cws reject-help`.
+6. Summarize next steps; on failure use `cws status` / `cws reject-help` / `cws policies list`.
+
+## Official Chrome Web Store policies
+
+- Hub: https://developer.chrome.com/docs/webstore/program-policies/policies
+- CLI map: `cws policies list` (or `cws policies --hub` for URL only)
+- Human checklist: `docs/cws-review-checklist.md` in the extension or CLI repo
 
 ## Anti-patterns
 

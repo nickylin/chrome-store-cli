@@ -1,0 +1,6 @@
+{
+  "name": "FloatPopup for YouTube",
+  "shortDescription": "Auto-float YouTube video when scrolling. Drag, resize, full subtitles.",
+  "descriptionPath": "./store/listing/en/description.md",
+  "screenshotsDir": "./store/listing/en/screenshots"
+}

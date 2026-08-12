@@ -76,7 +76,7 @@ cws multi publish --stores chrome,firefox,edge --dry-run
 | 体验 | `preflight`、`auth`、`release`、`scan`、`status --watch`、`tutorial` |
 | 素材 | `materials check/generate/translate/locales/sync` |
 | 多商店 | `firefox *`、`edge *`、`multi publish`、`adapt` |
-| 辅助 | `reject-help`、`whatsnew`、`review-notes`、`report`、`skill install` |
+| 辅助 | `reject-help`、`whatsnew`、`dashboard-fill`、`review-notes`、`report`、`skill install` |
 
 多数命令支持 `--env <name>` 与 `--extension <name>`。
 

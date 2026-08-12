@@ -2,7 +2,7 @@ import { Command } from 'commander';
 import { registerCommands } from '../commands/index.js';
 import { loadPlugins } from '../core/plugins.js';
 
-export const VERSION = '1.3.1';
+export const VERSION = '1.3.3';
 
 async function main(): Promise<void> {
   const program = new Command();
@@ -32,6 +32,8 @@ Examples:
   $ cws materials check
   $ cws scan && cws preflight
   $ cws permissions --diff
+  $ cws dashboard-fill
+  $ cws policies list
   $ cws whatsnew && cws review-notes
   $ cws release --bump patch --env dev
   $ cws status --watch

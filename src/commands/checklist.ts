@@ -3,6 +3,7 @@ import ora from 'ora';
 import type { Command } from 'commander';
 import { addGlobalOptions, resolveConfig } from '../cli/context.js';
 import { runChecklist, summarizeChecklist } from '../core/checklist/runner.js';
+import { POLICIES_HUB_URL } from '../core/policies.js';
 import { logger } from '../utils/logger.js';
 
 const STATUS_ICON = {
@@ -85,4 +86,8 @@ async function runChecklistCommand(options: {
   } else {
     logger.success('All automated checks passed.');
   }
+
+  logger.blank();
+  logger.dim(`Official Chrome Web Store Program Policies: ${POLICIES_HUB_URL}`);
+  logger.dim('Tip: `cws policies list` maps each policy area to CLI checks.');
 }

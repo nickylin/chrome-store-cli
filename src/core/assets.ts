@@ -2,6 +2,11 @@ import path from 'node:path';
 import { readdir, readFile, stat } from 'node:fs/promises';
 import type { CwsConfig, ManifestV3 } from '../types.js';
 import { pathExists } from '../utils/fs.js';
+import {
+  analyzeIconTransparency,
+  ICON_TRANSPARENCY_MESSAGE,
+  readPngColorType,
+} from '../utils/png.js';
 
 export interface AssetIssue {
   level: 'error' | 'warn' | 'info';
@@ -20,6 +25,62 @@ const STORE_SCREENSHOT_SIZES = [
   { width: 1280, height: 800 },
   { width: 640, height: 400 },
 ];
+
+const MANIFEST_ICON_SIZES = ['16', '32', '48', '128'] as const;
+
+export async function validateIconTransparency(
+  filePath: string,
+): Promise<AssetIssue[]> {
+  const issues: AssetIssue[] = [];
+  const buf = await readFile(filePath);
+  const colorType = readPngColorType(buf);
+
+  if (colorType === null) {
+    issues.push({
+      level: 'warn',
+      code: 'icon-not-png',
+      message: `Could not read PNG color type for ${path.basename(filePath)}`,
+      path: filePath,
+    });
+    return issues;
+  }
+
+  if (colorType !== 6) {
+    issues.push({
+      level: 'warn',
+      code: 'icon-no-alpha-channel',
+      message: `${path.basename(filePath)} is RGB PNG (no alpha channel). ${ICON_TRANSPARENCY_MESSAGE}`,
+      path: filePath,
+    });
+    return issues;
+  }
+
+  const analysis = analyzeIconTransparency(buf);
+  if (analysis.likelySolidBackground) {
+    issues.push({
+      level: 'warn',
+      code: 'icon-solid-background',
+      message: `${path.basename(filePath)} looks like a solid opaque tile (corners + center filled). ${ICON_TRANSPARENCY_MESSAGE}`,
+      path: filePath,
+    });
+  } else if (analysis.cornersTransparent) {
+    issues.push({
+      level: 'info',
+      code: 'icon-transparency-ok',
+      message: `${path.basename(filePath)} has transparent corners (RGBA)`,
+      path: filePath,
+    });
+  } else {
+    issues.push({
+      level: 'info',
+      code: 'icon-transparency-ok',
+      message: `${path.basename(filePath)} uses RGBA with non-solid background sampling`,
+      path: filePath,
+    });
+  }
+
+  return issues;
+}
 
 /** Read PNG/JPEG dimensions without external deps */
 export async function readImageSize(filePath: string): Promise<ImageSize | null> {
@@ -117,6 +178,13 @@ export async function validateManifestIcons(
         message: `Icon ${sizeKey}: ${rel} (${dims.width}x${dims.height})`,
         path: abs,
       });
+    }
+
+    if (
+      MANIFEST_ICON_SIZES.includes(sizeKey as (typeof MANIFEST_ICON_SIZES)[number]) &&
+      dims?.format === 'png'
+    ) {
+      issues.push(...(await validateIconTransparency(abs)));
     }
   }
 

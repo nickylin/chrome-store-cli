@@ -1,5 +1,9 @@
 import chalk from 'chalk';
 import type { Command } from 'commander';
+import {
+  POLICIES_HUB_URL,
+  resolveRejectHelpPolicyUrl,
+} from '../core/policies.js';
 import { searchRejectHelp } from '../core/reject-help/db.js';
 import { logger } from '../utils/logger.js';
 
@@ -29,10 +33,13 @@ export function registerRejectHelpCommand(program: Command): void {
         for (const s of entry.causes) console.log(`  • ${s}`);
         console.log(chalk.cyan('Fixes'));
         for (const s of entry.fixes) console.log(`  • ${s}`);
-        if (entry.docsUrl) logger.dim(`Docs: ${entry.docsUrl}`);
+        const policyUrl =
+          entry.docsUrl ?? resolveRejectHelpPolicyUrl(entry.id);
+        if (policyUrl) logger.dim(`Official policy: ${policyUrl}`);
         logger.dim(`Tags: ${entry.tags.join(', ')}`);
       }
       logger.blank();
       logger.info(`${results.length} entr${results.length === 1 ? 'y' : 'ies'} shown.`);
+      logger.dim(`Policy hub: ${POLICIES_HUB_URL}`);
     });
 }

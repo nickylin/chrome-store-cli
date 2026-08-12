@@ -88,7 +88,7 @@ export function registerPermissionsCommand(program: Command): void {
         }
         logger.blank();
         logger.info(
-          'Tip: `cws prepare --permissions` · `cws permissions --diff` · `cws review-notes`',
+          'Tip: `cws prepare --permissions` · `cws permissions --diff` · `cws dashboard-fill`',
         );
       } catch (err) {
         logger.error(err instanceof Error ? err.message : String(err));

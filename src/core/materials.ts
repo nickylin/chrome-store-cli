@@ -51,6 +51,7 @@ export interface MaterialsCheckReport {
 
 export const MATERIAL_REQUIREMENTS = [
   'Store icon: PNG 128×128 (manifest.icons["128"]) — also recommend 16/32/48',
+  'Extension icons: transparent RGBA PNG (no solid app-tile background; alpha at corners)',
   'Global screenshots: PNG/JPEG at 1280×800 or 640×400 (fallback for all locales)',
   'Per-locale listing: detailed description + optional localized screenshots / promo video',
   'Promo tile (optional, global only): 440×280 PNG in store/promo/',
@@ -71,7 +72,17 @@ export async function checkMaterials(
     const manifest = await loadManifest(sourceDir);
     const iconIssues = await validateManifestIcons(sourceDir, manifest);
     const iconErrors = iconIssues.filter((i) => i.level === 'error');
-    const iconWarns = iconIssues.filter((i) => i.level === 'warn');
+    const iconWarns = iconIssues.filter(
+      (i) =>
+        i.level === 'warn' &&
+        i.code !== 'icon-no-alpha-channel' &&
+        i.code !== 'icon-solid-background',
+    );
+    const iconTransparencyWarns = iconIssues.filter(
+      (i) =>
+        i.level === 'warn' &&
+        (i.code === 'icon-no-alpha-channel' || i.code === 'icon-solid-background'),
+    );
     if (iconErrors.length) {
       items.push({
         id: 'icons',
@@ -93,6 +104,31 @@ export async function checkMaterials(
         status: 'pass',
         message: 'Icon assets look valid',
         requirement: '128×128 PNG in manifest.icons',
+      });
+    }
+
+    if (iconTransparencyWarns.length) {
+      items.push({
+        id: 'icons-transparency',
+        status: 'warn',
+        message: iconTransparencyWarns[0]!.message,
+        path: iconTransparencyWarns[0]!.path,
+        requirement: 'Transparent RGBA PNG (16/32/48/128)',
+      });
+    } else if (iconIssues.some((i) => i.code === 'icon-transparency-ok')) {
+      items.push({
+        id: 'icons-transparency',
+        status: 'pass',
+        message: 'Extension icons use transparent RGBA PNG',
+        requirement: 'Transparent RGBA PNG (16/32/48/128)',
+      });
+    } else if (!iconErrors.length) {
+      items.push({
+        id: 'icons-transparency',
+        status: 'warn',
+        message:
+          'Could not verify icon transparency — ensure 16/32/48/128 PNGs export with alpha',
+        requirement: 'Transparent RGBA PNG (16/32/48/128)',
       });
     }
 
@@ -367,6 +403,38 @@ export async function generateMaterials(
       await writeFile(abs, png);
       created.push(abs);
       iconMap[String(size)] = rel;
+    }
+
+    const iconsReadme = path.join(iconDir, 'README.md');
+    if (!(await pathExists(iconsReadme)) || options.force) {
+      await writeTextFile(
+        iconsReadme,
+        `# Extension icons
+
+Chrome / Firefox / Edge manifest icons must be **square PNG** with a **transparent background** (RGBA).
+
+Recommended sizes: **16, 32, 48, 128** (128 required for Chrome Web Store).
+
+## Export with transparency
+
+- Export from your design tool as **PNG-24 with alpha**, not a flat app-tile background.
+- Leave transparent padding around the mark (especially for the 128×128 store icon).
+- Regenerate from a master SVG/PNG:
+
+\`\`\`bash
+cws materials generate --icons --from ./brand.png --force
+\`\`\`
+
+Validate:
+
+\`\`\`bash
+cws materials check
+\`\`\`
+
+See also: \`docs/cws-review-checklist.md\` → Transparent icons.
+`,
+      );
+      created.push(iconsReadme);
     }
 
     if (

@@ -25,8 +25,10 @@ import { registerAdaptCommand } from './adapt.js';
 import { registerWhatsNewCommand } from './whatsnew.js';
 import { registerTutorialCommand } from './tutorial.js';
 import { registerReviewNotesCommand } from './review-notes.js';
+import { registerDashboardFillCommand } from './dashboard-fill.js';
 import { registerMaterialsCommand } from './materials.js';
 import { registerSkillCommand } from './skill.js';
+import { registerPoliciesCommand } from './policies.js';
 
 /**
  * Register all CLI commands.
@@ -66,6 +68,8 @@ export function registerCommands(program: Command): void {
   registerWhatsNewCommand(program);
   registerTutorialCommand(program);
   registerReviewNotesCommand(program);
+  registerDashboardFillCommand(program);
   registerMaterialsCommand(program);
   registerSkillCommand(program);
+  registerPoliciesCommand(program);
 }

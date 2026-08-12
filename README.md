@@ -76,7 +76,7 @@ cws multi publish --stores chrome,firefox,edge --dry-run
 | DX | `preflight`, `auth`, `release`, `scan`, `status --watch`, `tutorial` |
 | Materials | `materials check/generate/translate/locales/sync` |
 | Multi-store | `firefox *`, `edge *`, `multi publish`, `adapt` |
-| Help | `reject-help`, `whatsnew`, `review-notes`, `report`, `skill install` |
+| Help | `reject-help`, `whatsnew`, `dashboard-fill`, `review-notes`, `report`, `skill install` |
 
 Most commands accept `--env <name>` and `--extension <name>`.
 

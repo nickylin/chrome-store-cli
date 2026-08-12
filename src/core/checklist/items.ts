@@ -90,6 +90,17 @@ export const CHECKLIST_ITEMS: ChecklistItem[] = [
     manifestKey: 'icons',
     required: true,
   },
+  {
+    id: 'transparent-icons',
+    category: 'Manifest',
+    title: 'Transparent extension icons',
+    description:
+      '16/32/48/128 PNG icons use RGBA with transparent backgrounds (no solid app-tile fill). Run `cws materials check`.',
+    check: 'manual',
+    required: false,
+    docsUrl:
+      'https://developer.chrome.com/docs/webstore/images#icons',
+  },
 
   // Store listing assets
   {
@@ -157,6 +168,8 @@ export const CHECKLIST_ITEMS: ChecklistItem[] = [
     description: 'Only request permissions that are strictly necessary.',
     check: 'manual',
     required: true,
+    docsUrl:
+      'https://developer.chrome.com/docs/webstore/program-policies/permissions',
   },
   {
     id: 'remote-code',
@@ -166,6 +179,30 @@ export const CHECKLIST_ITEMS: ChecklistItem[] = [
       'MV3: do not execute remote hosted code; all logic ships in the package.',
     check: 'manual',
     required: true,
+    docsUrl:
+      'https://developer.chrome.com/docs/webstore/program-policies/remote-code',
+  },
+  {
+    id: 'trademark-branding',
+    category: 'Compliance',
+    title: 'Trademark & listing assets',
+    description:
+      'Do not use third-party logos in icons/screenshots without permission. Factual “for YouTube” style naming is OK; avoid impersonation.',
+    check: 'manual',
+    required: true,
+    docsUrl:
+      'https://developer.chrome.com/docs/webstore/program-policies/trademark',
+  },
+  {
+    id: 'misleading-functionality',
+    category: 'Compliance',
+    title: 'No misleading functionality',
+    description:
+      'Listing, screenshots, and behavior must match the uploaded build; no impersonation or deceptive install patterns.',
+    check: 'manual',
+    required: true,
+    docsUrl:
+      'https://developer.chrome.com/docs/webstore/program-policies/deceptive-installation-tactics',
   },
   {
     id: 'user-data',
@@ -175,6 +212,8 @@ export const CHECKLIST_ITEMS: ChecklistItem[] = [
       'Privacy practices form in the Developer Dashboard is completed accurately.',
     check: 'manual',
     required: true,
+    docsUrl:
+      'https://developer.chrome.com/docs/webstore/program-policies/user-data-faq',
   },
 
   // Packaging

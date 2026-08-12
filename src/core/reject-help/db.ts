@@ -124,6 +124,45 @@ export const REJECT_HELP_DB: RejectHelpEntry[] = [
     tags: ['assets', 'packaging'],
   },
   {
+    id: 'transparent-icons',
+    title: 'Opaque / non-transparent extension icons',
+    symptoms: [
+      'Toolbar icon shows a white or colored square background',
+      'Store listing icon looks like a flat app tile',
+    ],
+    causes: [
+      'Icons exported as JPEG or RGB PNG without alpha',
+      'Design exported with a solid background fill on the full canvas',
+    ],
+    fixes: [
+      'Re-export manifest icons (16/32/48/128) as RGBA PNG with transparent corners',
+      'Use `cws materials generate --icons --from ./brand.png --force` from a transparent master',
+      'Run `cws materials check` — look for icons-transparency warnings',
+    ],
+    docsUrl: 'https://developer.chrome.com/docs/webstore/images#icons',
+    tags: ['assets', 'icons', 'branding'],
+  },
+  {
+    id: 'trademark-listing-assets',
+    title: 'Trademark / unauthorized branding in listing',
+    symptoms: [
+      'Rejected for trademark or brand misuse',
+      'Screenshots or icon resemble an official product logo',
+    ],
+    causes: [
+      'Third-party logos used in icons or screenshots without permission',
+      'Listing implies official affiliation with a brand',
+    ],
+    fixes: [
+      'Use your own distinctive icon; avoid official logos unless authorized',
+      'Factual naming like “for YouTube” is usually OK; do not claim to be official',
+      'Update screenshots to show your UI, not third-party marketing assets',
+    ],
+    docsUrl:
+      'https://developer.chrome.com/docs/webstore/program-policies/trademark',
+    tags: ['branding', 'listing', 'policy'],
+  },
+  {
     id: 'account-verification',
     title: 'Developer account / verification issues',
     symptoms: ['Cannot publish', 'Identity verification required'],

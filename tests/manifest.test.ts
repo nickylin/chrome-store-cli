@@ -1,6 +1,23 @@
 import { describe, expect, it } from 'vitest';
-import { validateManifest } from '../src/utils/manifest.js';
+import { resolveManifestI18n, validateManifest } from '../src/utils/manifest.js';
 import type { ManifestV3 } from '../src/types.js';
+import path from 'node:path';
+
+describe('resolveManifestI18n', () => {
+  it('resolves __MSG_*__ from _locales', async () => {
+    const fixture = path.join(import.meta.dirname, 'fixtures', 'dashboard-fill', 'dist');
+    const manifest: ManifestV3 = {
+      manifest_version: 3,
+      default_locale: 'en',
+      name: '__MSG_extName__',
+      description: '__MSG_extDescription__',
+      version: '1.0.0',
+    };
+    const resolved = await resolveManifestI18n(manifest, fixture);
+    expect(resolved.name).toBe('FloatPopup for YouTube');
+    expect(resolved.description).toContain('Auto-float on scroll');
+  });
+});
 
 describe('validateManifest', () => {
   it('accepts a minimal valid MV3 manifest', () => {

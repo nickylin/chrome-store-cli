@@ -12,11 +12,12 @@ export interface WhatsNewResult {
 /** Chrome "What's new" practical limit ~1000 chars (stay conservative). */
 export async function extractWhatsNew(
   config: CwsConfig,
-  options: { maxLength?: number; version?: string } = {},
+  options: { maxLength?: number; version?: string; cwd?: string } = {},
 ): Promise<WhatsNewResult> {
   const maxLength = options.maxLength ?? 1000;
+  const cwd = options.cwd ?? process.cwd();
   const changelogPath = path.resolve(
-    process.cwd(),
+    cwd,
     config.changelogPath ?? './CHANGELOG.md',
   );
   if (!(await pathExists(changelogPath))) {

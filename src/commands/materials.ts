@@ -142,6 +142,12 @@ export function registerMaterialsCommand(program: Command): void {
         for (const f of result.created) logger.success(`created ${f}`);
         for (const f of result.updated) logger.info(`updated ${f}`);
         for (const f of result.skipped) logger.warn(`skipped ${f}`);
+        if (options.icons) {
+          logger.blank();
+          logger.info(
+            'Icons: export RGBA PNG with transparent backgrounds. Verify with `cws materials check`.',
+          );
+        }
         logger.blank();
         logger.info('Next: replace placeholders, add locales to config.listing, then:');
         logger.dim('  cws materials check');

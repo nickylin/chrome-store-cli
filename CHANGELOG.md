@@ -2,6 +2,29 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.3.3] — 2026-08-12
+
+### Added
+
+- `cws dashboard-fill` — print ready-to-paste Chrome Web Store dashboard fields (single purpose, permission justifications, privacy summary, reviewer notes, short description, privacy policy URL)
+- `cws review-notes --dashboard` — same output as `dashboard-fill` (optional `--all-locales`)
+- `cws policies list` — map policy areas to CLI checks with links to the [official Program Policies hub](https://developer.chrome.com/docs/webstore/program-policies/policies)
+- `src/core/policies.ts` — central policy hub URL and reject-help / checklist mapping
+- Policy references section in `dashboard-fill`, `review-notes`, and checklist footer
+
+## [1.3.2] — 2026-08-12
+
+### Added
+
+- `cws materials check` — transparent RGBA PNG validation for manifest icons (16/32/48/128)
+- `docs/cws-review-checklist.md` — Chrome Web Store review pitfalls (policy-linked)
+- `cws reject-help` entries for opaque icons and trademark/listing assets
+- Checklist items: transparent icons, trademark/branding, misleading functionality
+
+### Changed
+
+- `cws materials generate --icons` writes `icons/README.md` and reminds to export with alpha
+
 ## [1.3.1] — 2026-08-08
 
 ### Fixed
